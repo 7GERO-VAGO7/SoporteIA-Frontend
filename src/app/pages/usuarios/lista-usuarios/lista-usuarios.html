@@ -1,0 +1,39 @@
+<div class="usuarios-container">
+  <div class="header">
+    <button class="btn-back" (click)="volver()">← Volver</button>
+    <h2>Gestión de Usuarios</h2>
+    <button class="btn-crear" *ngIf="esAdmin()" (click)="crearUsuario()">+ Nuevo Usuario</button>
+  </div>
+
+  <div *ngIf="cargando" class="loading">Cargando usuarios...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <table *ngIf="!cargando && usuarios.length > 0">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Departamento</th>
+        <th>Rol</th>
+        <th>Estado</th>
+        <th *ngIf="esAdmin()">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let usuario of usuarios">
+        <td>{{ usuario.nombre }}</td>
+        <td>{{ usuario.email }}</td>
+        <td>{{ usuario.departamento }}</td>
+        <td><span class="rol-badge">{{ usuario.rol }}</span></td>
+        <td><span [class]="usuario.activo ? 'activo' : 'inactivo'">{{ usuario.activo ? 'Activo' : 'Inactivo' }}</span></td>
+        <td *ngIf="esAdmin()">
+          <button class="btn-eliminar" (click)="eliminarUsuario(usuario.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!cargando && usuarios.length === 0" class="empty">
+    No hay usuarios registrados
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="registro-container">
+  <div class="header">
+    <h2>📋 Control de Acceso</h2>
+    <div class="usuario-info">
+      <span>{{ usuario?.nombre }}</span>
+      <span class="departamento">{{ usuario?.departamento }}</span>
+    </div>
+  </div>
+
+  <!-- Estado de acceso -->
+  <div class="acceso-status" [class]="tieneAcceso ? 'acceso-ok' : 'acceso-bloqueado'">
+    <span *ngIf="tieneAcceso">✅ Dentro de horario laboral</span>
+    <span *ngIf="!tieneAcceso">⛔ Fuera de horario laboral</span>
+  </div>
+
+  <!-- Registro activo -->
+  <div class="card registro-activo" *ngIf="registroActivo">
+    <h3>🟢 Sesión Activa</h3>
+    <p>Entrada: {{ registroActivo.fechaEntrada | date:'dd/MM/yyyy HH:mm' }}</p>
+    <p *ngIf="registroActivo.accesoBloqueado" class="bloqueado">
+      ⛔ {{ registroActivo.motivoBloqueado }}
+    </p>
+    <button class="btn-salida" (click)="registrarSalida()" [disabled]="cargando">
+      {{ cargando ? 'Procesando...' : '🚪 Registrar Salida' }}
+    </button>
+  </div>
+
+  <!-- Sin registro activo -->
+  <div class="card sin-registro" *ngIf="!registroActivo">
+    <h3>⬜ Sin sesión activa</h3>
+    <p>No tienes una entrada registrada hoy</p>
+    <button class="btn-entrada" (click)="registrarEntrada()" [disabled]="cargando">
+      {{ cargando ? 'Procesando...' : '✅ Registrar Entrada' }}
+    </button>
+  </div>
+
+  <!-- Mensajes -->
+  <div class="mensaje-ok" *ngIf="mensaje">{{ mensaje }}</div>
+  <div class="mensaje-error" *ngIf="error">{{ error }}</div>
+
+  <!-- Historial -->
+  <div class="card historial">
+    <h3>📅 Mi Historial</h3>
+    <table *ngIf="misRegistros.length > 0">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Entrada</th>
+          <th>Salida</th>
+          <th>Duración</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of misRegistros">
+          <td>{{ r.fechaEntrada | date:'dd/MM/yyyy' }}</td>
+          <td>{{ r.fechaEntrada | date:'HH:mm' }}</td>
+          <td>{{ r.fechaSalida ? (r.fechaSalida | date:'HH:mm') : '—' }}</td>
+          <td>{{ r.duracion || '—' }}</td>
+          <td>
+            <span [class]="r.accesoBloqueado ? 'badge-bloqueado' : 'badge-ok'">
+              {{ r.accesoBloqueado ? '⛔ Bloqueado' : '✅ Normal' }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="misRegistros.length === 0">No hay registros aún</p>
+  </div>
+</div>

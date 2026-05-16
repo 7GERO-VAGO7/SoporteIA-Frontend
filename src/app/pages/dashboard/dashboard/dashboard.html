@@ -1,0 +1,37 @@
+<div class="dashboard-container">
+  <header class="header">
+    <h1>SoporteIA</h1>
+    <div class="user-info">
+      <span>{{ usuario?.nombre }}</span>
+      <span class="rol">{{ usuario?.rol }}</span>
+      <button (click)="logout()">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <h2>Bienvenido, {{ usuario?.nombre }}</h2>
+    <p>Departamento: {{ usuario?.departamento }}</p>
+
+    <div class="cards">
+      <div class="card" (click)="irRegistros()">
+        <h3> Mi Registro</h3>
+        <p>Registrar entrada y salida</p>
+      </div>
+
+      <div class="card" *ngIf="esAdmin() || esJefe()" (click)="irUsuarios()">
+        <h3> Usuarios</h3>
+        <p>Gestionar usuarios del sistema</p>
+      </div>
+
+      <div class="card">
+        <h3> Tickets</h3>
+        <p>Ver tickets de soporte</p>
+      </div>
+
+      <div class="card" *ngIf="esAdmin()">
+        <h3> Configuración</h3>
+        <p>Configurar el sistema</p>
+      </div>
+    </div>
+  </main>
+</div>
