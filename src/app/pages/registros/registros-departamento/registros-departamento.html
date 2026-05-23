@@ -1,0 +1,44 @@
+<div class="dept-container">
+  <div class="header">
+    <h2>👥 Registros del Departamento</h2>
+    <div class="info">
+      <span class="departamento-badge">{{ usuario?.departamento }}</span>
+      <span class="fecha">{{ today | date:'dd/MM/yyyy' }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="loading">Cargando registros...</div>
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+  <div *ngIf="mensaje" class="ok-msg">{{ mensaje }}</div>
+
+  <div class="bloqueo-input" *ngIf="esAdmin()">
+    <input type="text" [(ngModel)]="motivoBloqueo" placeholder="Motivo de bloqueo..."/>
+  </div>
+
+  <table *ngIf="!cargando && registros.length > 0">
+    <thead>
+      <tr>
+        <th>Empleado</th>
+        <th>Departamento</th>
+        <th>Entrada</th>
+        <th>Salida</th>
+        <th>Duración</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of registros" [class]="r.accesoBloqueado ? 'fila-bloqueada' : ''">
+        <td>{{ r.nombreUsuario }}</td>
+        <td>{{ r.departamento }}</td>
+        <td>{{ r.fechaEntrada | date:'HH:mm' }}</td>
+        <td>{{ r.fechaSalida ? (r.fechaSalida | date:'HH:mm') : '—' }}</td>
+        <td>{{ r.duracion || '—' }}</td>
+        <td>
+          <span [class]="r.accesoBloqueado ? 'badge-bloqueado' : 'badge-ok'">
+            {{ r.accesoBloqueado ? '⛔ ' + r.motivoBloqueado : '✅ Normal' }}
+          </span>
+        </td>
+        <td>
+          <button class="btn-bloquear" *ngIf="!r.accesoBloqueado" (click)="bloquearUsuario(r.usuarioId)">
+            

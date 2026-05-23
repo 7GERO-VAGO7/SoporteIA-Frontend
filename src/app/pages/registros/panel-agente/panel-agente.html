@@ -1,0 +1,48 @@
+<div class="agente-container">
+  <div class="header">
+    <h2>🛡️ Panel del Agente</h2>
+    <p>Gestión de accesos de empleados</p>
+  </div>
+
+  <div *ngIf="cargando" class="loading">Cargando usuarios...</div>
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+  <div *ngIf="mensaje" class="ok-msg">{{ mensaje }}</div>
+
+  <div class="usuarios-grid" *ngIf="!cargando">
+    <div class="usuario-card" *ngFor="let u of usuarios">
+      <div class="card-header">
+        <div class="avatar">{{ u.nombre.charAt(0) }}</div>
+        <div class="info">
+          <h4>{{ u.nombre }}</h4>
+          <span [class]="getRolColor(u.rol)">{{ u.rol }}</span>
+        </div>
+        <span class="dept">{{ u.departamento }}</span>
+      </div>
+
+      <div class="card-body">
+        <p>📧 {{ u.email }}</p>
+        <p>🕐 {{ u.horarioInicio }} - {{ u.horarioFin }}</p>
+        <p>📅 {{ u.diasHabiles.join(', ') }}</p>
+        <p>
+          <span [class]="u.activo ? 'activo' : 'inactivo'">
+            {{ u.activo ? '✅ Activo' : '❌ Inactivo' }}
+          </span>
+        </p>
+      </div>
+
+      <div class="card-footer">
+        <input
+          type="text"
+          [(ngModel)]="motivoBloqueo[u.id]"
+          placeholder="Motivo de bloqueo..."/>
+        <button class="btn-bloquear" (click)="bloquearUsuario(u.id)">
+          🔒 Bloquear
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!cargando && usuarios.length === 0" class="empty">
+    No hay usuarios registrados
+  </div>
+</div>

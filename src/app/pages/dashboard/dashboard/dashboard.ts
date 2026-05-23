@@ -30,6 +30,14 @@ export class DashboardComponent implements OnInit {
     this.router.navigate(['/registros']);
   }
 
+  irRegistrosDepartamento(): void {
+    this.router.navigate(['/registros/departamento']);
+  }
+
+  irPanelAgente(): void {
+    this.router.navigate(['/registros/agente']);
+  }
+
   logout(): void {
     this.authService.logout();
   }
@@ -40,5 +48,9 @@ export class DashboardComponent implements OnInit {
 
   esJefe(): boolean {
     return this.authService.isJefe();
+  }
+
+  esAgente(): boolean {
+    return this.authService.getRol() === 'Agente';
   }
 }
